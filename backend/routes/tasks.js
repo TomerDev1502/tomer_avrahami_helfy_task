@@ -53,7 +53,7 @@ router.put('/:id', (req, res) => {
   }
 
   if (description !== undefined && typeof description !== 'string') {
-    return res.status(400).json({ error: 'Description must be a string' });
+    return res.status(400).json({ error : 'Description must be a string' });
   }
 
   if (completed !== undefined && typeof completed !== 'boolean') {
@@ -68,10 +68,10 @@ router.put('/:id', (req, res) => {
     title: title?.trim(),
     description,
     completed,
-    priority,
+    priority ,
   });
 
-  if (!task) {
+  if  (!task) {
     return res.status(404).json({ error: 'Task not found' });
   }
 
@@ -89,6 +89,19 @@ router.patch('/:id/toggle', (req, res) => {
   }
 
   res.status(200).json(task);
+});
+
+router.delete('/:id', (req, res) => {
+  const id = parseId(req, res);
+  if (id === null) return;
+
+  const deleted = tasksApi.remove(id);
+
+  if (!deleted) {
+    return res.status(404).json({ error: 'Task not found' });
+  }
+
+  res.status(204).send();
 });
 
 module.exports = router;

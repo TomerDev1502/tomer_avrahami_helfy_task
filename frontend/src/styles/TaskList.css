@@ -1,0 +1,38 @@
+.task-list {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.task-list__viewport {
+  overflow: hidden;
+}
+
+.task-list__track {
+  display: flex;
+  transition: transform 0.3s ease;
+}
+
+.task-list__track--no-transition {
+  transition: none;
+}
+
+.task-list__slide {
+  flex: 0 0 100%;
+  width: 100%;
+}
+
+.task-list__btn {
+  margin: 0.5rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--primary);
+  color: #fff;
+  cursor: pointer;
+}
+
+.task-list__empty {
+  margin-top: 1.5rem;
+  color: var(--text);
+  text-align: center;
+}

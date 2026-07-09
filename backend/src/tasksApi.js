@@ -28,6 +28,7 @@ function update(id, { title, description, completed, priority }) {
   const task = getById(id);
   if (!task) return null;
 
+  // only update fields that were sent in the request
   if (title !== undefined) task.title = title;
   if (description !== undefined) task.description = description;
   if (completed !== undefined) task.completed = completed;
@@ -44,10 +45,19 @@ function toggle(id) {
   return task;
 }
 
+function remove(id) {
+  const index = tasks.findIndex((task) => task.id === id);
+  if (index === -1) return false;
+
+  tasks.splice(index, 1);
+  return true;
+}
+
 module.exports = {
   getAll,
   getById,
   create,
   update,
   toggle,
+  remove,
 };

@@ -1,0 +1,60 @@
+:root {
+  --text: #374151;
+  --text-h: #111827;
+  --bg: #f3f4f6;
+  --card: #ffffff;
+  --border: #d1d5db;
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --danger: #dc2626;
+
+  font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--bg);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+#root {
+  max-width: 800px;
+  margin: 0 auto;
+  min-height: 100vh;
+  padding: 0 1rem;
+}
+
+h1 {
+  color: var(--text-h);
+  font-size: 2rem;
+  margin: 1.5rem 0;
+  text-align: center;
+}
+
+h2 {
+  color: var(--text-h);
+  font-size: 1.25rem;
+  margin: 0 0 1rem;
+}
+
+p {
+  margin: 0;
+}
+
+button {
+  font-family: inherit;
+}
+
+input,
+textarea,
+select {
+  font-family: inherit;
+  color: var(--text-h);
+  background: var(--card);
+}

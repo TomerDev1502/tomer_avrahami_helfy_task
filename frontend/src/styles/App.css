@@ -1,0 +1,12 @@
+.app {
+  padding: 1rem 0 2rem;
+}
+
+.status {
+  margin-top: 1rem;
+  text-align: center;
+}
+
+.status.error {
+  color: var(--danger);
+}

@@ -1,0 +1,85 @@
+.task-item {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1rem;
+  background: var(--card);
+  text-align: left;
+}
+
+.task-item--completed {
+  opacity: 0.75;
+}
+
+.task-item--completed .task-item__title {
+  text-decoration: line-through;
+  color: var(--text);
+}
+
+.task-item__header {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.task-item__title {
+  margin: 0;
+  font-size: 1.1rem;
+  color: var(--text-h);
+}
+
+.task-item__description,
+.task-item__meta {
+  margin: 0;
+  color: var(--text);
+}
+
+.task-item__description {
+  margin-bottom: 0.75rem;
+}
+
+.task-item__meta {
+  font-size: 0.875rem;
+  margin-bottom: 0.75rem;
+}
+
+.task-item__priority {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+}
+
+.task-item__priority--low { background: #dcfce7; color: #166534; }
+.task-item__priority--medium { background: #ffedd5; color: #c2410c; }
+.task-item__priority--high { background: #fee2e2; color: #b91c1c; }
+
+.task-item__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.task-item__actions button {
+  padding: 0.4rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--card);
+  color: var(--text-h);
+  cursor: pointer;
+  font-size: 0.875rem;
+}
+
+.task-item__actions button:hover {
+  background: #f9fafb;
+}
+
+.task-item__delete {
+  color: var(--danger);
+  border-color: #fecaca;
+}
+
+@media (max-width: 600px) {
+  .task-item__header { flex-direction: column; }
+}
