@@ -6,6 +6,10 @@ function getAll() {
   return tasks;
 }
 
+function getById(id) {
+  return tasks.find((task) => task.id === id);
+}
+
 function create({ title, description = '', priority = 'medium' }) {
   const task = {
     id: nextId++,
@@ -20,7 +24,30 @@ function create({ title, description = '', priority = 'medium' }) {
   return task;
 }
 
+function update(id, { title, description, completed, priority }) {
+  const task = getById(id);
+  if (!task) return null;
+
+  if (title !== undefined) task.title = title;
+  if (description !== undefined) task.description = description;
+  if (completed !== undefined) task.completed = completed;
+  if (priority !== undefined) task.priority = priority;
+
+  return task;
+}
+
+function toggle(id) {
+  const task = getById(id);
+  if (!task) return null;
+
+  task.completed = !task.completed;
+  return task;
+}
+
 module.exports = {
   getAll,
+  getById,
   create,
+  update,
+  toggle,
 };
