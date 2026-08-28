@@ -1,0 +1,15 @@
+{
+  "name": "jones-automation-exercise",
+  "version": "1.0.0",
+  "description": "Playwright automation for test.netlify.app lead form",
+  "main": "automation.js",
+  "scripts": {
+    "start": "node automation.js",
+    "test": "node automation.js"
+  },
+  "keywords": ["playwright", "automation"],
+  "license": "MIT",
+  "dependencies": {
+    "playwright": "^1.55.0"
+  }
+}
