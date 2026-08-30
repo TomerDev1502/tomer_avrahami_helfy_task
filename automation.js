@@ -44,12 +44,17 @@ async function runAutomation() {
     } else {
       throw new Error(`Unexpected thank-you heading: ${heading}`);
     }
+
+    return true;
+  } catch (error) {
+    console.error('Automation failed:', error);
+    return false;
   } finally {
     await browser.close();
   }
 }
 
-runAutomation().catch((error) => {
-  console.error('Automation failed:', error);
-  process.exit(1);
+runAutomation().then((success) => {
+  console.log('Result:', success);
+  if (!success) process.exit(1);
 });
