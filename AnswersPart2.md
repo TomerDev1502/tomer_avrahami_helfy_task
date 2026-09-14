@@ -17,7 +17,7 @@ Accessibility / Performance:
 10. Expiration month has no * required marker. Inconsistent with the rest of the form and unclear for assistive tech users.
 11. Continue has no loading or disabled state (performance / double-submit). If the payment call is slow, the user can click Continue again and risk two charges. The button should disable on first click and show a processing indicator until the response returns.
 
-===================================================================================================================================================================================================================
+
 B. Sample Test Cases
 
 First test case
@@ -33,7 +33,7 @@ Steps:
 6. Click Continue once
 
 Expected: User moves to the next billing/confirmation step. Charged amount stays 30.00. No validation errors. A second click on Continue does not create a second request.
--------------------------------------------------------------------------------------------------------
+
 Second test case
 
 Payment blocked when CVV is not collected (most severe bug)
@@ -44,7 +44,7 @@ Steps:
 3. Click Continue
 
 Expected: Payment is not sent to the processor without a security code. User sees an error that CVV is required. No charge is created.
--------------------------------------------------------------------------------------------------------
+
 Third test case
 
 Card type does not match card number
@@ -56,7 +56,6 @@ Steps:
 4. Click Continue
 
 Expected: Validation error that the card type does not match the number (or the type is auto-corrected). Form is not submitted with a mismatched type. User remains on the same page.
-===================================================================================================================================================================================================================
 
 C. Product Solution for the Most Severe Bug - Missing CVV Field
 
