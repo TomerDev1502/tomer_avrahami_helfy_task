@@ -7,9 +7,12 @@
     "start": "node automation.js",
     "test": "node automation.js"
   },
-  "keywords": ["playwright", "automation"],
+  "keywords": [
+    "playwright",
+    "automation"
+  ],
   "license": "MIT",
   "dependencies": {
-    "playwright": "^1.55.0"
+    "playwright": "^1.62.1"
   }
 }
